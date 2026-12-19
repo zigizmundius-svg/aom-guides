@@ -6,15 +6,698 @@
 <title>Age of Magic — Гайды</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-/* See full app - redirecting to use single file approach */
-body{font-family:sans-serif;background:#0d0d14;color:#f0f0f5;padding:40px;text-align:center}
-a{color:#ffc107}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap');
+
+:root {
+  --bg: #0d0d14;
+  --bg2: #16161f;
+  --card: #1e1e2a;
+  --card-hover: #282838;
+  --border: #3a3a50;
+  --border-bright: #5a5a78;
+  --text: #f0f0f5;
+  --text2: #c8c8d8;
+  --muted: #8888a0;
+  --gold: #ffc107;
+  --gold2: #ffd54f;
+  --purple: #b388ff;
+  --green: #69f0ae;
+  --red: #ff5252;
+  --blue: #40c4ff;
+  --orange: #ffab40;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border);
+}
+.nav-tabs { display: flex; }
+.nav-tab {
+  flex: 1;
+  padding: 14px 4px 12px;
+  text-align: center;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-tab .icon { display: block; font-size: 20px; margin-bottom: 2px; }
+.nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.page { display: none; padding: 14px; }
+.page.active { display: block; }
+
+.search-wrap { position: relative; margin-bottom: 10px; }
+.search-wrap input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.search-wrap input:focus { border-color: var(--gold); }
+.search-wrap input::placeholder { color: var(--muted); }
+.search-wrap .s-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; pointer-events: none;
+}
+.faction-select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  appearance: none;
+}
+.count-bar {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.hero-list { display: flex; flex-direction: column; gap: 8px; }
+.hero-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.hero-item:active, .hero-item:hover { border-color: var(--gold); background: var(--card-hover); }
+.hero-item .name { font-weight: 700; font-size: 17px; color: var(--gold2); }
+.hero-item .faction { font-size: 13px; color: var(--text2); margin-top: 2px; }
+.hero-item .badge {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #2a2040;
+  color: var(--purple);
+  border: 1px solid #4a3070;
+  white-space: nowrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+.hero-header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+.hero-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold2);
+}
+.hero-header .meta { font-size: 14px; color: var(--text2); margin-top: 6px; }
+.sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.sub-tab {
+  flex: 1;
+  padding: 11px 4px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sub-tab.active { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+.card h3 .emoji { font-size: 18px; }
+.art-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.art-row:last-child { border-bottom: none; padding-bottom: 0; }
+.art-row:first-child { padding-top: 0; }
+.art-rank {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.art-rank.best { color: var(--gold); }
+.art-rank.alt { color: var(--green); }
+.art-rank.third { color: var(--muted); }
+.art-name { font-size: 15px; line-height: 1.45; color: var(--text); }
+.empty { color: var(--muted); font-style: italic; font-size: 15px; }
+.note-box {
+  background: #2a2410;
+  border-left: 4px solid var(--gold);
+  padding: 12px 14px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text2);
+}
+.aw-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.aw-row:last-child { border-bottom: none; }
+.aw-badge {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.aw-badge.p1 { background: #3a1515; color: var(--red); border: 2px solid var(--red); }
+.aw-badge.p2 { background: #2a2410; color: var(--gold); border: 2px solid var(--gold); }
+.aw-badge.p3 { background: #1a1a28; color: var(--muted); border: 2px solid var(--border-bright); }
+.aw-text { font-size: 15px; line-height: 1.45; color: var(--text); }
+.aw-text b { color: var(--gold2); font-weight: 700; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-item {
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+.stat-item .label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.stat-item .value {
+  font-size: 14px;
+  margin-top: 4px;
+  word-break: break-word;
+  line-height: 1.35;
+  color: var(--text);
+}
+.skills-text { font-size: 14px; line-height: 1.5; color: var(--text2); margin-bottom: 12px; }
+.page-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--gold2);
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+.page-title .sub {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.active { border-color: var(--gold); color: var(--bg); background: var(--gold); }
+.rules-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--card);
+  border: 2px solid var(--purple);
+  border-radius: 12px;
+  color: var(--purple);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.rules-panel { display: none; margin-bottom: 14px; }
+.rules-panel.open { display: block; }
+.rule-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.rule-item:last-child { border-bottom: none; }
+.rule-num { font-weight: 700; color: var(--gold); flex-shrink: 0; font-size: 15px; min-width: 20px; }
+.titan-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.titan-card:active, .titan-card.open { border-color: var(--gold); }
+.titan-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.titan-num { font-weight: 700; font-size: 20px; color: var(--gold); min-width: 30px; }
+.titan-info { flex: 1; min-width: 0; }
+.titan-levels { font-size: 15px; font-weight: 700; color: var(--text); }
+.titan-team-preview {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cost-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.cost-badge.cheap { background: #0a2a20; color: var(--green); border: 1px solid var(--green); }
+.cost-badge.mid { background: #2a2410; color: var(--gold); border: 1px solid var(--gold); }
+.cost-badge.expensive { background: #2a1010; color: var(--red); border: 1px solid var(--red); }
+.cost-badge.long { background: #0a1a2a; color: var(--blue); border: 1px solid var(--blue); }
+.titan-body { display: none; padding: 0 16px 16px; border-top: 2px solid var(--border); }
+.titan-card.open .titan-body { display: block; padding-top: 14px; }
+.titan-field { margin-bottom: 12px; }
+.titan-field:last-child { margin-bottom: 0; }
+.titan-field .flabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.titan-field .fval { font-size: 15px; line-height: 1.5; color: var(--text); }
+.match-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.match-card:active, .match-card.open { border-color: var(--red); }
+.match-head { padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+.match-vs { font-weight: 700; font-size: 15px; color: var(--red); flex: 1; }
+.match-arrow { color: var(--muted); font-size: 12px; }
+.match-card.open .match-arrow { transform: rotate(180deg); }
+.match-body { display: none; padding: 0 16px 16px; border-top: 2px solid var(--border); }
+.match-card.open .match-body { display: block; padding-top: 14px; }
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
-<h1>Age of Magic — Гайды</h1>
-<p>Загрузка… Если не открылось, скачай файл из репозитория.</p>
-<p><a href="https://github.com/zigizmundius-svg/aom-guides">github.com/zigizmundius-svg/aom-guides</a></p>
-<script>location.replace('https://zigizmundius-svg.github.io/aom-guides/app.html');</script>
+
+<nav class="top-nav">
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="heroes"><span class="icon">⚔️</span>Герои</button>
+    <button class="nav-tab" data-page="golem"><span class="icon">🗿</span>Голем</button>
+    <button class="nav-tab" data-page="dragon"><span class="icon">🐉</span>Дракон</button>
+    <button class="nav-tab" data-page="pvp"><span class="icon">💥</span>ПвП</button>
+  </div>
+</nav>
+
+<div class="page active" id="page-heroes">
+  <div id="heroesList">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="search" id="search" placeholder="Имя героя..." autocomplete="off">
+    </div>
+    <select class="faction-select" id="factionFilter">
+      <option value="">Все фракции</option>
+    </select>
+    <div class="count-bar" id="countBar"></div>
+    <div class="hero-list" id="heroList"></div>
+  </div>
+  <div id="heroDetail" class="hidden">
+    <button class="back-btn" id="backBtn">← НАЗАД</button>
+    <div class="hero-header">
+      <h2 id="dName"></h2>
+      <div class="meta" id="dMeta"></div>
+    </div>
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-stab="arts">Артефакты</button>
+      <button class="sub-tab" data-stab="awake">Пробуждения</button>
+      <button class="sub-tab" data-stab="info">Инфо</button>
+    </div>
+    <div id="stab-arts"></div>
+    <div id="stab-awake" class="hidden"></div>
+    <div id="stab-info" class="hidden"></div>
+  </div>
+</div>
+
+<div class="page" id="page-golem">
+  <div class="page-title">КАМЕННЫЙ ГОЛЕМ<span class="sub">25 вариантов прохождения</span></div>
+  <button class="rules-btn" id="golemRulesBtn">📜 ОБЩИЕ ПРАВИЛА</button>
+  <div class="rules-panel card" id="golemRulesPanel"></div>
+  <div class="filter-chips" id="golemChips">
+    <button class="chip active" data-cost="">Все</button>
+    <button class="chip" data-cost="дёшево">Дёшево</button>
+    <button class="chip" data-cost="средне">Средне</button>
+    <button class="chip" data-cost="дорого">Дорого</button>
+    <button class="chip" data-cost="долго">Долго</button>
+  </div>
+  <div id="golemList"></div>
+</div>
+
+<div class="page" id="page-dragon">
+  <div class="page-title">ОГНЕННЫЙ ДРАКОН<span class="sub">15 вариантов прохождения</span></div>
+  <button class="rules-btn" id="dragonRulesBtn">📜 ОБЩИЕ ПРАВИЛА</button>
+  <div class="rules-panel card" id="dragonRulesPanel"></div>
+  <div class="filter-chips" id="dragonChips">
+    <button class="chip active" data-cost="">Все</button>
+    <button class="chip" data-cost="дёшево">Дёшево</button>
+    <button class="chip" data-cost="средне">Средне</button>
+    <button class="chip" data-cost="дорого">Дорого</button>
+  </div>
+  <div id="dragonList"></div>
+</div>
+
+<div class="page" id="page-pvp">
+  <div class="page-title">КЕМ ПРОТИВ КОГО<span class="sub">Арена и Турнир</span></div>
+  <div id="pvpList"></div>
+</div>
+
+<script src="d0a.js"></script>
+<script src="d0b.js"></script>
+<script>
+(async function(){
+  const bin = Uint8Array.from(atob(window.__B.join('')), c => c.charCodeAt(0));
+  const ds = new DecompressionStream('gzip');
+  const stream = new Response(bin).body.pipeThrough(ds);
+  const text = await new Response(stream).text();
+  window.AOM_DATA = JSON.parse(text);
+  window.__AOM_READY = true;
+  if (window.__startApp) window.__startApp();
+})();
+</script>
+<script>
+window.__startApp = function(){
+const DATA = window.AOM_DATA;
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  try { tg.setHeaderColor('#0d0d14'); tg.setBackgroundColor('#0d0d14'); } catch(e) {}
+}
+function esc(s) {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+function costClass(c) {
+  if (!c) return 'mid';
+  const s = c.toLowerCase();
+  if (s.includes('дёшев')) return 'cheap';
+  if (s.includes('дорог')) return 'expensive';
+  if (s.includes('долг')) return 'long';
+  return 'mid';
+}
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + tab.dataset.page).classList.add('active');
+    document.getElementById('heroesList').classList.remove('hidden');
+    document.getElementById('heroDetail').classList.add('hidden');
+    if (tg) tg.BackButton.hide();
+    window.scrollTo(0, 0);
+  };
+});
+const heroList = document.getElementById('heroList');
+const searchInput = document.getElementById('search');
+const factionFilter = document.getElementById('factionFilter');
+const countBar = document.getElementById('countBar');
+Object.keys(DATA.factions).sort((a,b) => a.localeCompare(b, 'ru')).forEach(f => {
+  const opt = document.createElement('option');
+  opt.value = f;
+  opt.textContent = f + ' (' + DATA.factions[f].length + ')';
+  factionFilter.appendChild(opt);
+});
+function renderHeroes() {
+  const q = searchInput.value.trim().toLowerCase();
+  const fac = factionFilter.value;
+  let items = DATA.heroes;
+  if (fac) items = items.filter(h => h.faction === fac);
+  if (q) items = items.filter(h => h.name.toLowerCase().includes(q));
+  items = items.slice().sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  countBar.textContent = items.length + ' героев';
+  heroList.innerHTML = '';
+  items.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'hero-item';
+    el.innerHTML = '<div><div class="name">' + esc(h.name) + '</div><div class="faction">' + esc(h.faction) + '</div></div>'
+      + (h.class ? '<span class="badge">' + esc(h.class) + '</span>' : '');
+    el.onclick = () => showHero(h);
+    heroList.appendChild(el);
+  });
+}
+function artRow(rank, text, cls) {
+  if (!text) return '<div class="art-row"><div class="art-rank ' + cls + '">' + rank + '</div><span class="empty">—</span></div>';
+  return '<div class="art-row"><div class="art-rank ' + cls + '">' + rank + '</div><div class="art-name">' + esc(text) + '</div></div>';
+}
+function showHero(h) {
+  document.getElementById('heroesList').classList.add('hidden');
+  document.getElementById('heroDetail').classList.remove('hidden');
+  document.getElementById('dName').textContent = h.name;
+  let meta = h.faction || '';
+  if (h.class) meta += ' · ' + h.class;
+  if (h.constellation) meta += ' · ★ ' + h.constellation;
+  document.getElementById('dMeta').textContent = meta;
+  let arts = '<div class="card"><h3><span class="emoji">🗡️</span> Оружие</h3>';
+  arts += artRow('I — Лучшее', h.weapon1, 'best');
+  arts += artRow('II — Запасной', h.weapon2, 'alt');
+  arts += artRow('III — Третий', h.weapon3, 'third');
+  arts += '</div>';
+  arts += '<div class="card"><h3><span class="emoji">🛡️</span> Броня</h3>';
+  arts += artRow('I — Лучшая', h.armor1, 'best');
+  arts += artRow('II — Запасная', h.armor2, 'alt');
+  arts += artRow('III — Третья', h.armor3, 'third');
+  arts += '</div>';
+  if (h.mainStat) arts += '<div class="card"><h3><span class="emoji">✦</span> Главное доп. свойство</h3><div class="art-name">' + esc(h.mainStat) + '</div></div>';
+  if (h.note) arts += '<div class="card"><h3><span class="emoji">📜</span> Примечание</h3><div class="note-box">' + esc(h.note) + '</div></div>';
+  if (h.source) arts += '<div class="card" style="opacity:0.7"><h3>Источник</h3><div class="art-name" style="font-size:13px;color:var(--muted)">' + esc(h.source) + '</div></div>';
+  document.getElementById('stab-arts').innerHTML = arts;
+  let aw = '';
+  if (h.awakening && (h.awakening.priority1 || h.awakening.priority2 || h.awakening.priority3)) {
+    aw = '<div class="card"><h3><span class="emoji">🔥</span> Пробуждения</h3>';
+    if (h.awakening.priority1) aw += '<div class="aw-row"><span class="aw-badge p1">1</span><div class="aw-text"><b>Обязательно</b><br>' + esc(h.awakening.priority1) + '</div></div>';
+    if (h.awakening.priority2) aw += '<div class="aw-row"><span class="aw-badge p2">2</span><div class="aw-text"><b>Важно</b><br>' + esc(h.awakening.priority2) + '</div></div>';
+    if (h.awakening.priority3) aw += '<div class="aw-row"><span class="aw-badge p3">3</span><div class="aw-text"><b>Необязательно</b><br>' + esc(h.awakening.priority3) + '</div></div>';
+    if (h.awakening.source) aw += '<div style="margin-top:10px;font-size:13px;color:var(--muted)">Источник: ' + esc(h.awakening.source) + '</div>';
+    if (h.awakening.note) aw += '<div class="note-box" style="margin-top:10px">' + esc(h.awakening.note) + '</div>';
+    aw += '</div>';
+  } else {
+    aw = '<div class="card"><p class="empty">Гайда по пробуждениям нет</p></div>';
+  }
+  document.getElementById('stab-awake').innerHTML = aw;
+  let info = '<div class="card"><h3><span class="emoji">ℹ️</span> Навыки и свойства</h3>';
+  if (h.skills) info += '<div class="skills-text">' + esc(h.skills) + '</div>';
+  info += '<div class="stat-grid">';
+  if (h.keySkill) info += '<div class="stat-item"><div class="label">Ключевое</div><div class="value">' + esc(h.keySkill) + '</div></div>';
+  if (h.multi) info += '<div class="stat-item"><div class="label">Мульти</div><div class="value">' + esc(h.multi) + '</div></div>';
+  if (h.ownCounter) info += '<div class="stat-item"><div class="label">Контратаки</div><div class="value">' + esc(h.ownCounter) + '</div></div>';
+  if (h.ownAssist) info += '<div class="stat-item"><div class="label">Вспом.</div><div class="value">' + esc(h.ownAssist) + '</div></div>';
+  if (h.crit) info += '<div class="stat-item"><div class="label">Крит</div><div class="value">' + esc(h.crit) + '</div></div>';
+  if (h.heals) info += '<div class="stat-item"><div class="label">Лечит</div><div class="value">' + esc(h.heals === 'да' ? 'Да' : h.heals) + '</div></div>';
+  info += '</div></div>';
+  document.getElementById('stab-info').innerHTML = info;
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.sub-tab[data-stab="arts"]').classList.add('active');
+  document.getElementById('stab-arts').classList.remove('hidden');
+  document.getElementById('stab-awake').classList.add('hidden');
+  document.getElementById('stab-info').classList.add('hidden');
+  window.scrollTo(0, 0);
+  if (tg) tg.BackButton.show();
+}
+document.getElementById('backBtn').onclick = goBack;
+if (tg) tg.BackButton.onClick(goBack);
+function goBack() {
+  document.getElementById('heroDetail').classList.add('hidden');
+  document.getElementById('heroesList').classList.remove('hidden');
+  if (tg) tg.BackButton.hide();
+}
+document.querySelectorAll('.sub-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    ['arts','awake','info'].forEach(id => {
+      document.getElementById('stab-' + id).classList.toggle('hidden', tab.dataset.stab !== id);
+    });
+  };
+});
+searchInput.oninput = renderHeroes;
+factionFilter.onchange = renderHeroes;
+renderHeroes();
+function renderTitans(listId, variants, costFilter) {
+  const el = document.getElementById(listId);
+  el.innerHTML = '';
+  let items = variants;
+  if (costFilter) items = items.filter(v => v.cost && v.cost.toLowerCase().includes(costFilter));
+  items.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'titan-card';
+    const cc = costClass(v.cost);
+    card.innerHTML =
+      '<div class="titan-head">' +
+        '<div class="titan-num">' + v.num + '</div>' +
+        '<div class="titan-info">' +
+          '<div class="titan-levels">' + esc(v.levels || '') + '</div>' +
+          '<div class="titan-team-preview">' + esc(v.team || '') + '</div>' +
+        '</div>' +
+        (v.cost ? '<span class="cost-badge ' + cc + '">' + esc(v.cost) + '</span>' : '') +
+      '</div>' +
+      '<div class="titan-body">' +
+        field('Отряд', v.team) +
+        field('Ход боя', v.turns) +
+        field('Артефакты', v.artifacts) +
+        field('Прокачка', v.upgrade) +
+        field('Тактика', v.tactics) +
+        field('Если не получается', v.ifFail) +
+        (v.source ? field('Источник', v.source) : '') +
+      '</div>';
+    card.querySelector('.titan-head').onclick = () => card.classList.toggle('open');
+    el.appendChild(card);
+  });
+}
+function field(label, val) {
+  if (!val || val === '—') return '';
+  return '<div class="titan-field"><div class="flabel">' + label + '</div><div class="fval">' + esc(val) + '</div></div>';
+}
+function renderRules(panelId, rules) {
+  document.getElementById(panelId).innerHTML = rules.map((r, i) =>
+    '<div class="rule-item"><span class="rule-num">' + (i+1) + '</span><span>' + esc(r) + '</span></div>'
+  ).join('');
+}
+renderRules('golemRulesPanel', DATA.golemRules);
+renderTitans('golemList', DATA.golem, '');
+document.getElementById('golemRulesBtn').onclick = () => document.getElementById('golemRulesPanel').classList.toggle('open');
+document.querySelectorAll('#golemChips .chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('#golemChips .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderTitans('golemList', DATA.golem, chip.dataset.cost);
+  };
+});
+renderRules('dragonRulesPanel', DATA.dragonRules);
+renderTitans('dragonList', DATA.dragon, '');
+document.getElementById('dragonRulesBtn').onclick = () => document.getElementById('dragonRulesPanel').classList.toggle('open');
+document.querySelectorAll('#dragonChips .chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('#dragonChips .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderTitans('dragonList', DATA.dragon, chip.dataset.cost);
+  };
+});
+const pvpList = document.getElementById('pvpList');
+DATA.matchups.forEach(m => {
+  const card = document.createElement('div');
+  card.className = 'match-card';
+  card.innerHTML =
+    '<div class="match-head">' +
+      '<div class="match-vs">⚔ ' + esc(m.vs) + '</div>' +
+      '<span class="match-arrow">▼</span>' +
+    '</div>' +
+    '<div class="match-body">' +
+      field('Кем бить', m.counters) +
+      field('Порядок / навыки', m.order) +
+      field('Важно', m.important) +
+      (m.source ? field('Источник', m.source) : '') +
+    '</div>';
+  card.querySelector('.match-head').onclick = () => card.classList.toggle('open');
+  pvpList.appendChild(card);
+});
+};
+if(window.AOM_DATA) window.__startApp();
+</script>
 </body>
 </html>
